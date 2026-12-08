@@ -1,0 +1,36 @@
+{
+  "scene_range": {
+    "start": 1,
+    "end": 159
+  },
+  "paths": {
+    "sfm_workspace_root": "../work/sfm",
+    "vggt_batch_root": "../work/vggt",
+    "mesh_batch_root": "../work/mesh"
+  },
+  "layout": {
+    "images_relative": "mvs/images",
+    "sfm_model_relative": "mvs/sparse_txt",
+    "sfm_timing_relative": "timing_summary.csv",
+    "vggt_anchor_relative": "vggt_anchor",
+    "vggt_dense_relative": "vggt_dense",
+    "vggt_sparse_relative": "vggt_sparse",
+    "vggt_report_relative": "vggt_window_export_report.json",
+    "vggt_batch_report_relative": "batch_vggt_range_report.csv"
+  },
+  "quality": {
+    "voxel_size": 0.015,
+    "truncation": 0.03,
+    "denoise": "light"
+  },
+  "compute": {
+    "device": "auto",
+    "gpu_chunk_size": 1000000,
+    "cpu_chunk_size": 200000
+  },
+  "advanced_parameters": {},
+  "scene_overrides": {},
+  "batch": {
+    "allow_shared_voxel_size": true
+  }
+}

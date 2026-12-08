@@ -1,0 +1,12 @@
+{
+  "device": "auto",
+  "grid_px": 24,
+  "max_image_side": 1024,
+  "point_radius": 1,
+  "point_chunk": 500000,
+  "raster_pair_budget": 4000000,
+  "boundary_erode_px": 2,
+  "min_evaluated_pixels": 1000,
+  "save_visuals": true,
+  "coverage_only": false
+}
