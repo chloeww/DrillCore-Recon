@@ -7,3 +7,17 @@ __pycache__/
 *.pth
 *.safetensors
 .env
+
+# Local data, model artifacts and credentials
+data/
+private/
+checkpoints/
+*.ply
+*.npy
+*.npz
+*.ckpt
+*.onnx
+*.pem
+*.key
+.env.*
+!.env.example

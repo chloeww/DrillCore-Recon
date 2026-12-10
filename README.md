@@ -1,4 +1,4 @@
-# Globally constrained drill-core reconstruction
+# Discontinuity-aware 3D reconstruction of drill cores using SfM-constrained VGGT
 
 Reconstruct a colour point surface for fracture inspection and an open TSDF mesh from an ordered set of tray photographs. COLMAP provides the sparse reference frame. VGGT-Ω predicts local geometry in overlapping three-image windows. Pixel-linked registration aligns each prediction to the scaffold before fusion. This is the source companion to the Computers & Geosciences manuscript.
 
@@ -51,7 +51,7 @@ The example generates all its inputs mathematically, including a COLMAP text sca
 
 - [User guide](docs/GUIDE.md) covers the input contract, configuration, environment, outputs and failure modes.
 - [Implementation notes](docs/METHODS.md) give the registration gates, RGB consensus key, TSDF weighting, extraction and metric definitions.
-- [Evaluation and statistics](docs/EVALUATION.md) gives commands for the baselines, rendering, timing, availability, manual dip fitting and discontinuity ablation.
+- [Evaluation and statistics](docs/EVALUATION.md) gives commands for the baselines, rendering, timing, availability, trimmed-L1 dip fitting, paired and tray-row bootstrap intervals, fixed-crop RGB recovery and TSDF discontinuity ablation.
 - [Verification and provenance](docs/VERIFICATION.md) records what was executed, parameter evidence and remaining limits.
 - [Third-party licences](docs/LICENCES.md) describes the code and checkpoint terms and the proposed scope of a repository licence.
 

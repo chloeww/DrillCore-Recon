@@ -75,3 +75,24 @@ python ablation/replay.py work/gap-metrics/scene_metrics.csv work/gap-statistics
 
 Supply LabelMe JSON files per registered image under `work/annotations/<scene>/`. Match the exact image basename, polygon coordinates and category labels. The article counts 39 gap/broken-gap and 124 intact polygons. The release classifier excludes fracture-only annotations from the gap analysis. Render at maximum side 1400 and point radius 1. Average within scene before reporting across scenes. The gap denominator is 14 scenes, crossing-connectivity 13 paired scenes and intact support 15 scenes. Run the replay command directly on the archived `scene_metrics.csv` to regenerate the descriptive, exact sign, Wilcoxon and Holm tables. Only finite test p-values enter the corresponding Holm family. The two complementary connectivity metrics remain in that family. See the verification report for the distinction between the recovered raw evaluator and the verified statistical replay.
 
+
+## Paired dip uncertainty and fixed-crop RGB recovery
+
+Use the unchanged row order of the official comparison.csv produced by evaluation/dip.py above. The bootstrap reads the validation set, tray row, COLMAP group ID, both trimmed-L1 dips and absolute errors, and the shared manual dip. Only rows with both fitted dips enter the analysis. Use a new output file and a new ablation output directory.
+
+```sh
+python evaluation/dip_bootstrap.py work/dip/comparison.csv work/dip-intervals.csv
+python evaluation/fixed_crop_recovery.py "$PRIVATE_ROOT" work/dip/comparison.csv work/fixed-crop
+```
+
+The first command draws 20,000 fracture-paired replicates within validation set (21 and 24 pairs). A further 20,000 replicates draw four whole tray rows with replacement within each set, retaining all fracture pairs in each selected row. Both stages share one NumPy default_rng(20261209) stream in that order. The CSV reports the point estimates and empirical 2.5th and 97.5th percentiles for each statistic. Differences are RGB minus COLMAP.
+
+The second command uses the comparison's case and RGB IDs. Supply the following original files under each external testcase/case{case_internal}/ directory:
+
+- fractures/{rgb_id}.ply and corebox_reference/corebox_reference_frame.json
+- global_crack_surface_rgb/global_crack_surface_rgb_vertices.ply
+- work/02_inspection_thin_surface/thin_surface_mesh.ply and work/03_inspection_anomalies/dense_crack_wall_consensus_rgb.ply
+
+The script verifies the assembled vertex order and RGB against the two components, matches each crop vertex exactly and checks that all global neighbours within 0.000001 scene units belong to one branch. It removes only recovery vertices from the fixed crop and calls the official trimmed-L1 estimator on both arrays. Fewer than 30 finite points gives too_few_points. A finite fit at the 200-iteration limit is accepted and its convergence flag is retained. fractures.csv records counts, recovery proportions, fit status, convergence, dips and errors. summary.csv compares errors on common accepted pairs, including the recovery-positive and converged subsets. Full minus heightfield is the signed difference in absolute error; ties use a tolerance of 1e-10 degrees. Fixed-crop fit acceptance and independently adjudicated fracture measurability are distinct outcomes.
+
+The archive replay yielded a paired RGB-minus-COLMAP MAE difference of −1.10117° (95% fracture-paired interval −3.57157° to +1.15953°; tray-row interval −3.44558° to +0.86508°). The fixed-crop replay accepted 45 full and 39 heightfield fits. Their mean absolute errors on the same 39 fractures were 9.03775° and 9.21149°, respectively. See VERIFICATION.md for convergence and recovery-positive results.

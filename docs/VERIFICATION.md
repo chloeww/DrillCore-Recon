@@ -28,8 +28,16 @@ On 8 December 2026 the README example was generated from scratch in a fresh Wind
 ## Reproducibility limits
 
 - Raw photographs through COLMAP, GPU VGGT-Ω inference, both GPU baselines and a fresh 159-scene reconstruction were not executed here. The verification host lacked an accessible COLMAP executable, CUDA PyTorch and the gated checkpoint. Exact upstream commits, original COLMAP build, checkpoint SHA-256, full inference-environment lock and end-to-end hardware peaks remain unresolved. CUDA and CPU paths may differ in floating-point rounding.
-- The sparse wrapper retains the historical COLMAP flags and relies on that build’s default camera model. The manuscript specifies SIMPLE_RADIAL. Verify the original sparse model’s `cameras.txt` before accepting a run with a different COLMAP build. The undistorted workspace can legitimately have pinhole intrinsics.
+- The sparse wrapper retains the historical COLMAP flags and relies on that build’s default camera model. Verify the original sparse model’s `cameras.txt` before accepting a run with a different COLMAP build. The undistorted workspace can legitimately have pinhole intrinsics.
 - The recovered general-purpose ROI script included fracture traces as gaps. Archived ROI rows classified those traces separately, and the draft explicitly excludes them. The release evaluator applies that exclusion and discards rounded point indices outside the image (previously an indexing error). It preserves the recovered projection, polygon, corridor and statistics code. The archived evaluator revision for rendering the private 15-scene polygons was not established. The statistical replay is verified independently from its archived scene table.
 - Archived photo timestamps, annotations, crop correspondences, measurements and original logs remain external. MapAnything’s exact checkpoint revision is unrecorded. Its published time is reconstructed from original creation/write metadata; copying files can alter that estimate.
 - The release consists of allowlisted code, parameter values, scene selection, documentation and a procedural example. New reconstruction outputs and runtime reports belong under an ignored work directory. Check the licence review before making a public release.
 
+
+## Manuscript-synchronisation checks
+
+The documented bootstrap command reproduced all seven statistics and both sets of 95% intervals from the archived 45 matched fractures. For the paired mean absolute-error difference (RGB minus COLMAP), the estimate was −1.10117°, with fracture-paired interval [−3.57157°, +1.15953°] and tray-row interval [−3.44558°, +0.86508°].
+
+The fixed-crop command reproduced the 45 fracture records and four summary rows to absolute tolerance 1e−8 against the verified outputs. Full RGB had 45 accepted fits; heightfield-only had 39. Six heightfield crops fell below 30 points. One accepted heightfield fit reached the iteration limit and 38 converged. On the 39 common successes, full/heightfield MAEs were 9.03775°/9.21149°. Among the 16 common successes with recovery vertices, MAEs were 6.85170°/7.27519°, with eight lower errors for each variant. The other 23 pairs were unchanged.
+
+The numerical and batch self-tests, CPU renderer self-test and fresh eight-stage synthetic example passed again under Python 3.11 with OpenCV 4.12.0. The synthetic output contained 1,497 RGB vertices and 24,750 TSDF triangles, with both representations evaluated on four views. The CUDA self-test was skipped because PyTorch was unavailable in this environment.
