@@ -1,4 +1,4 @@
-# Discontinuity-aware 3D reconstruction of drill cores using SfM-constrained VGGT
+# Discontinuity-aware 3D reconstruction of drill cores for structural characterisation using SfM-constrained VGGT
 
 Reconstruct a colour point surface for fracture inspection and an open TSDF mesh from an ordered set of tray photographs. COLMAP provides the sparse reference frame. VGGT-Ω predicts local geometry in overlapping three-image windows. Pixel-linked registration aligns each prediction to the scaffold before fusion. This is the source companion to the Computers & Geosciences manuscript.
 
